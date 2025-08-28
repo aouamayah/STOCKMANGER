@@ -1,0 +1,144 @@
+﻿<%@ master language="C#" autoeventwireup="true" inherits="MasterPage, App_Web_a5ramde4" %>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>StockManager</title>
+
+    <!-- Bootstrap local -->
+    <link href="Styles/css/bootstrap.min.css" rel="stylesheet" />
+<script src="Scripts/chart.min.js"></script>
+ 
+
+
+
+    <style>
+        body {
+            padding-top: 80px;
+            background-color: white;
+            color: #000;
+        }
+
+        .navbar {
+            background-color: #000 !important; /* fond noir */
+        }
+
+        .navbar-brand img {
+            margin-right: 10px;
+        }
+
+        .app-title {
+            color: blanchedalmond;
+            font-size: 24px;
+            font-weight: bold;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+
+        .navbar-nav .nav-link {
+            color:blanchedalmond ;
+            font-weight: 500;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: blanchedalmond !important;
+        }
+
+        @media (max-width: 991.98px) {
+            .app-title {
+                position: static;
+                transform: none;
+                text-align: center;
+                font-size: 20px;
+                margin: auto;
+                padding-top: 8px;
+            }
+
+            .navbar-nav {
+                text-align: center;
+            }
+
+            .navbar-nav .nav-item {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container-fluid position-relative">
+
+        <!-- Logo APTIV -->
+        <a class="navbar-brand d-flex align-items-center" href="Accueil.aspx">
+            <img src="IMG/logo.svg" alt="Logo" style="height:30px;" />
+      
+        </a>
+
+        <!-- Titre centré -->
+        <asp:HyperLink ID="lnkHome" runat="server" NavigateUrl="~/Accueil.aspx"
+            CssClass="app-title d-none d-lg-block" style="text-decoration:none;">
+            StockManager
+        </asp:HyperLink>
+
+        <!-- Hamburger menu (mobile) -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Liens + utilisateur -->
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav">
+                <!-- Liens de navigation -->
+                <li class="nav-item mx-2">
+                    <asp:HyperLink CssClass="nav-link" ID="linkArticles" runat="server" NavigateUrl="~/Articles.aspx">Articles</asp:HyperLink>
+                </li>
+                <li class="nav-item mx-2">
+                    <asp:HyperLink CssClass="nav-link" ID="linkDemandes" runat="server" NavigateUrl="~/Demandes.aspx">Demandes</asp:HyperLink>
+                </li>
+                <li class="nav-item mx-2">
+                    <asp:HyperLink CssClass="nav-link" ID="LinkSuiviAnalyse" runat="server" NavigateUrl="~/SuiviAnalyse.aspx">SuiviAnalyse</asp:HyperLink>
+                </li>
+                <!-- Zone utilisateur connecté (centrée) -->
+<asp:PlaceHolder ID="pnlUser" runat="server" Visible="false">
+    <div class="nav-item dropdown mx-auto">
+        <a class="nav-link dropdown-toggle d-flex align-items-center justify-content-center" href="#" id="userMenu"
+           role="button" data-bs-toggle="dropdown">
+            <span class="me-2">👤</span>
+            <asp:Label ID="lblUser" runat="server" CssClass="fw-bold text-light" />
+        </a>
+        <ul class="dropdown-menu text-center">
+            <li>
+                <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click"
+                                CssClass="dropdown-item text-danger">Déconnexion</asp:LinkButton>
+            </li>
+        </ul>
+    </div>
+</asp:PlaceHolder>
+
+               
+
+                <!-- Titre aussi visible sur mobile -->
+                <li class="nav-item d-lg-none text-center">
+                    <span class="app-title">StockManager</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+        <!-- Contenu principal -->
+        <div class="container mt-4">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+    </form>
+
+    <script src="Styles/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
